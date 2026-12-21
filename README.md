@@ -17,6 +17,12 @@ To address above limitations, we propose a Physical-Consistency Flow Learning me
 
 Building on these decompositions, we use flow matching to jointly learn a latent velocity field for each physical factor. During velocity prediction, the cross-modal spatial–semantic alignment module establishes spatial correspondence across factor representations and aligns them with the scene described by the prompt. The cross-modal semantic fusion module then fuses RGB-shared shading, NIR spatial shading, and the SAR mean power field as scene content representations, which enables each modality to draw complementary scene cues from the other modalities. Finally, we sample from the trained model to obtain two physical factors for each modality and then recombine each pair according to sensor-specific imaging physics to reconstruct the corresponding image.
 
+## PhysMMG framework
+
+[![Figure 5. Physical factor supervision and multimodal flow learning (a), physical factor inference and reconstruction (b).](https://raw.githubusercontent.com/yuganer1/PhysMMG/gh-pages/assets/paper/fig5-physmmg-framework.png)](https://yuganer1.github.io/PhysMMG/assets/paper/fig5-physmmg-framework.png)
+
+**Fig. 5.** Illustration of multimodal flow learning with physical factor supervision, inference, and physical reconstruction.
+
 ## Qualitative comparisons
 
 ### WHU-OPT-SAR
