@@ -1,0 +1,118 @@
+#formation{width:var(--page);margin:0 auto clamp(46px,5vw,76px)}
+.imaging-shell{background:#081427;border-radius:22px;box-shadow:0 18px 48px -22px #0b22565c,0 3px 8px #0d2e530d;overflow:hidden;color:#fff;position:relative;isolation:isolate}
+.imaging-shell .figure-head{margin:0;border-bottom:1px solid #bddafb29;padding:16px 28px;background:linear-gradient(120deg,#0b182d,#0d1c36)}
+#formation-title{min-width:0;text-wrap:balance}
+.band-switch{display:flex;flex-shrink:0;gap:4px;border-radius:13px;padding:4px;background:#ffffff0b;border:1px solid #ffffff28}
+.band-switch button{min-width:91px;border-radius:9px;color:#bdcce5;font-weight:675;font-size:.98rem;line-height:1.2;padding:11px 22px;transition:background .2s,color .2s}
+.band-switch button[aria-pressed=false]:hover{background:#ffffff13;color:white}
+.band-switch [aria-pressed=true]{background:#2f65e1;color:white;box-shadow:0 2px 8px #0002,inset 0 1px #ffffff26}
+#formation [hidden]{display:none}
+#formation .radar-copy [hidden]{display:block;visibility:hidden}
+.imaging-visual{position:relative}
+#orbit-intro{position:absolute;inset:0;z-index:5;display:block;width:100%;height:100%;background:radial-gradient(ellipse at 60% 35%,#103462,#030917 68%)}
+.model-fallback{grid-column:1/-1;padding:56px 22px;color:#b0dcff;text-align:center;text-decoration:underline}
+.solar-readout h3{justify-content:center}
+.radar-window{--light:#7de4ec}
+.radar-scene{aspect-ratio:580/302}
+.radar-readout .radar-signals{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(0,1fr);padding:0;gap:0;border:none}
+.radar-plot span{color:#d4e5fc;text-align:center;font:590 clamp(.7rem,1.04vw,.89rem)/1.28 Inter,sans-serif}
+.radar-readout .radar-plot+.radar-plot{border:0}
+.radar-plot canvas{max-width:170px;margin:auto}
+.radar-key{top:4%}
+.radar-key :is(.echo-long,.echo-short)::before{display:none}
+.radar-key .echo-short{display:none}
+.radar-window .solar-model{background:linear-gradient(110deg,#09162c,#10213d)}
+.solar-readout{background:radial-gradient(ellipse at 46% 66%,#102940,#081426 66%)}
+.imaging-shell .radar-caption{min-height:92px}
+#formation :is(#radar,#optics){width:100%;margin:0;padding:0}
+#formation :is(.solar-window,.radar-window){box-shadow:none;border-radius:0}
+#formation .solar-window{display:block}
+.solar-window .radar-caption{border-top:1px solid #a6c5ed30}
+.solar-view{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(318px,1fr);container-type:normal}
+#formation .solar-view.nir{border:0}
+.solar-primary{min-width:0;width:100%;aspect-ratio:760/516;display:grid;grid-template-rows:auto 1fr;align-self:start}
+.solar-model{border-top:1px solid #b5d8ff32;display:grid;grid-template-columns:45% 1fr;gap:6px 23px;align-content:center;align-items:center;padding:8px 4%;font-size:clamp(.77rem,1.16vw,1rem)}
+.solar-patch{grid-row:1/3;gap:7%}
+.solar-attribute{grid-column:2;margin:0;gap:10px}
+.solar-equation{grid-column:2;padding-top:7px;font-size:clamp(.9rem,1.38vw,1.21rem)}
+.solar-readout{display:grid;grid-template-rows:36% minmax(0,1fr);border-left:1px solid #a6c5ed37;min-width:0;contain:size}
+.solar-readout h3{font-family:var(--display);font-weight:680;color:#e4efff;font-size:clamp(.86rem,1.25vw,1.03rem);line-height:1.35;letter-spacing:-.015em;text-align:center}
+.response{display:grid;grid-template-rows:auto minmax(0,1fr);border-bottom:1px solid #b5d8ff33;padding:5% 2% 3%;gap:10%}
+.response h3{color:var(--light)}
+.solar-plots{border:none;padding:0;background:none;display:grid;grid-template-rows:auto minmax(0,1fr);gap:3px}
+.solar-plots .spectra{height:100%;min-height:0}
+.solar-plots .spectral-labels{font:italic clamp(.93rem,1.26vw,1.09rem)/1.25 Georgia,serif;color:#d4e5fc;letter-spacing:0;gap:0;white-space:nowrap}
+.spectral-labels sub{font:500 .62em/0 Inter,Arial,sans-serif;padding-inline:1px}
+.radar-image .solar-frame{height:calc(100% - 42px);width:auto;max-width:76%;min-height:0}
+.imaging-caption{margin:21px 3px 0;color:var(--muted);line-height:1.66;text-wrap:pretty}
+.imaging-caption strong{color:var(--ink)}
+@media(max-width:1000px){
+ .solar-view{grid-template-columns:minmax(0,1fr)}
+ .solar-primary{aspect-ratio:auto}
+ .solar-model{min-height:93px;font-size:clamp(.85rem,1.82vw,1.02rem);padding:12px 4%;grid-template-columns:44% 1fr}
+ .solar-equation{font-size:clamp(.9rem,2.2vw,1.27rem)}
+ .solar-patch .shade{width:40%;max-width:145px}
+ .solar-readout{grid-template-columns:2fr 1fr;grid-template-rows:1fr;height:clamp(185px,25vw,232px);border:0;border-top:1px solid #b5d8ff30}
+ .response{padding:16px 4% 12px;border-right:1px solid #b5d8ff30;border-bottom:0}
+ .solar-plots .spectra{max-height:122px;align-self:center}
+ .solar-readout h3{font-size:1rem}
+}
+@media(max-width:790px){
+ .solar-window .radar-caption{grid-row:auto}
+ .solar-window .radar-time{inset:0 0 auto}
+ .imaging-shell .figure-head{padding:15px 18px;flex-wrap:nowrap}
+ .imaging-shell .figure-head h2{width:auto}
+ .band-switch button{min-width:69px;padding:10px 14px;font-size:.9rem}
+ .imaging-caption{font-size:.94rem}
+}
+@media(max-width:680px){
+ .imaging-shell{border-radius:16px}
+ .imaging-shell .figure-head{gap:12px;flex-direction:column;padding-block:14px}
+ #formation-title{font-size:clamp(.95rem,4.4vw,1.12rem);gap:8px;text-align:center}
+ .band-switch{width:min(100%,390px)}
+ .band-switch button{flex:1}
+ .solar-model{padding:11px 2.5%;font-size:clamp(.66rem,2.4vw,.86rem);gap:4px 10px;min-height:0;grid-template-columns:43% 1fr}
+ .solar-patch{gap:5%}
+ .solar-attribute{gap:5px}
+ .solar-equation{font-size:clamp(.69rem,2.94vw,.98rem);padding-top:5px}
+ .solar-readout{height:clamp(142px,35vw,202px);grid-template-columns:1.7fr 1fr}
+ .response{gap:10px;padding:12px 3%}
+ .solar-readout h3{font-size:clamp(.68rem,2.7vw,.84rem)}
+ .solar-plots .spectral-labels{font-size:clamp(.78rem,2.45vw,.93rem)}
+ .solar-plots .spectra{max-height:75px}
+ .imaging-caption{margin-top:15px}
+}
+@media(min-width:481px) and (max-width:1000px){
+ .solar-readout .radar-image :is(.solar-frame,.radar-frame){height:calc(100% - 36px);width:auto;flex:0 0 auto;max-width:80%}
+}
+@media(min-width:481px) and (max-width:680px){
+ .solar-readout{grid-template-rows:minmax(0,1fr);height:clamp(172px,35vw,202px)}
+ .solar-model{min-height:clamp(76px,14vw,94px)}
+ .solar-readout .radar-image{padding:11px 0 15px;gap:11px}
+ .imaging-shell .radar-caption{min-height:122px}
+}
+@media(max-width:480px){
+ .radar-key .echo-long{display:none}
+ .radar-key .echo-short{display:inline}
+ .solar-primary,.solar-readout{display:contents}
+ .solar-view,.radar-window{grid-template-columns:1.3fr 1fr}
+ .solar-scene,.radar-scene,.response{grid-column:1/-1}
+ .response{grid-row:2;gap:9px;height:135px;border-block:1px solid #b5d8ff30;border-right:0}
+ .solar-model{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:11px 0 11px 12px}
+ .solar-readout .radar-image,.solar-view .radar-image{padding-block:12px}
+ .solar-patch{gap:5%}
+ .solar-patch .shade{width:41%}
+ .solar-attribute{gap:5px}
+ .solar-plots .spectral-labels{font-size:.95rem}
+ .solar-model{font-size:clamp(.64rem,2.8vw,.76rem)}
+ .solar-equation{font-size:clamp(.67rem,2.95vw,.85rem)}
+ .radar-image .solar-frame,.radar-image .radar-frame{width:72%;height:auto;max-width:122px}
+ .imaging-shell .radar-caption{min-height:127px}
+ .solar-readout .radar-image{gap:12px}
+}
+@media(max-width:540px){
+ #formation-title{min-height:2.6em}
+}
+@media(max-width:360px){
+ .imaging-shell .radar-caption{min-height:146px}
+}

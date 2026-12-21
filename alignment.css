@@ -1,0 +1,9 @@
+#outputs .out {
+  box-shadow: 0 0 0 1px color-mix(in srgb,var(--c) 50%,transparent),0 0 20px #0b0f16aa;
+  background: #0a1324;
+}
+#outputs .out:disabled { pointer-events: none; cursor: default; }
+#outputs .out img { opacity: var(--reveal, 0); }
+@media (max-width: 400px) {
+  #theater .mode-switch button { padding-inline: 3px; font-size: clamp(.66rem,3.25vw,.8rem); }
+}
