@@ -3,21 +3,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PhysMMG | Physical-Consistency Flow Learning</title>
+<title>PhysMMG | Physical-Consistency Flow Embedding for Multi-modal Remote Sensing Image Generation</title>
+<meta property="og:title" content="Physical-Consistency Flow Embedding for Multi-modal Remote Sensing Image Generation">
 <meta name="description" content="PhysMMG learns six physical factor distributions from a single scene description to generate aligned optical, near-infrared and SAR images. Explore distribution evolution, physical factors and generated images.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" type="image/png" href="assets/physmmg-orbit.png">
-<link rel="stylesheet" href="style.css?v=8e53dd5e1341">
+<link rel="stylesheet" href="style.css?v=c9a16d75f3d7">
 <link rel="stylesheet" href="alignment.css?v=036101a1bb79">
 <link rel="stylesheet" href="evidence.css?v=8c7c4a95a434">
-<link rel="stylesheet" href="formula.css?v=3d4ebff20cd7">
+<link rel="stylesheet" href="formula.css?v=efa642ff1eca">
 <link rel="stylesheet" href="recording.css?v=6e4b800ac45b">
 <link rel="stylesheet" href="radar.css?v=e158d818c89f">
 <link rel="stylesheet" href="optics.css?v=e35d44b4a43f">
 <link rel="stylesheet" href="formation.css?v=99f0d89e219d">
 <script defer src="recording.js?v=f81b1a9c31f6"></script>
 <script defer src="flow.js?v=3ef50ff02364"></script>
-<script defer src="app.js?v=dc465e3844af"></script>
+<script defer src="app.js?v=2883d5cf9c27"></script>
 <script defer src="evidence.js?v=91808b12b10d"></script>
 <script defer src="imaging.js?v=b2e8f1dab271"></script>
 <script defer src="radar.js?v=f2a34547704d"></script>
@@ -27,10 +28,6 @@
 </head>
 <body>
 <svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
- <filter id="dut-blue" color-interpolation-filters="sRGB">
-  <feFlood flood-color="#0073bb"/>
-  <feComposite in2="SourceAlpha" operator="in"/>
- </filter>
  <symbol id="file" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M8.5 12.5h7M8.5 16.5h5"/></symbol>
  <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.9a1 1 0 0 1 1.5-.86l12 7.1a1 1 0 0 1 0 1.72l-12 7.1A1 1 0 0 1 7 19.1Z" fill="currentColor" stroke="none"/></symbol>
  <symbol id="pause" viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z" fill="currentColor" stroke="none"/></symbol>
@@ -45,15 +42,14 @@
 <a class="skip" href="#formation">Skip to image formation</a>
 <header id="top" class="hero">
  <canvas id="atmosphere" aria-hidden="true"></canvas>
- <img class="dut-emblem" src="assets/dut-bilingual.svg" width="282" height="74" alt="大连理工大学 · Dalian University of Technology" fetchpriority="high">
  <div class="hero-inner">
   <div class="brand"><img src="assets/physmmg-orbit.png" width="110" height="110" fetchpriority="high" alt=""><span>Phys<b>MMG</b></span></div>
-  <h1>Physical-Consistency Flow Learning for<br class="wide"> <span style="white-space:nowrap">Multi-modal</span> Remote Sensing Image Generation</h1>
+  <h1>Physical-Consistency Flow Embedding for<br class="wide"> <span style="white-space:nowrap">Multi-modal</span> Remote Sensing Image Generation</h1>
   <div class="authors"><span>Yiheng Sun<sup>1</sup></span> <span>Wenda Zhao<sup>1</sup></span> <span>Haojun Tao<sup>1</sup></span> <span>Yu Zhang<sup>1</sup></span> <span>Haipeng Wang<sup>2</sup></span> <span>Qiuhua Lin<sup>1</sup></span> <span>Huchuan Lu<sup>1</sup> <small>(IEEE Fellow)</small></span></div>
   <div class="institutions"><span><sup>1</sup>Dalian University of Technology</span><span><sup>2</sup>Research Unit 92728 of PLA</span></div>
   <nav class="resources" aria-label="Project resources">
     <button class="pill paper" type="button" aria-haspopup="dialog" aria-controls="paper-status"><svg class="ic" aria-hidden="true"><use href="#file"/></svg>Paper</button>
-    <a class="pill git" href="https://github.com/yuganer1/PhysMMG" target="_blank" rel="noopener" aria-label="PhysMMG project on GitHub"><svg class="ic"><use href="#github"/></svg>GitHub</a>
+    <a class="pill git" href="https://github.com/yuganer1/PhysMMG" target="_blank" rel="noopener"><svg class="ic" aria-hidden="true"><use href="#github"/></svg>Code</a>
     <a class="pill" href="#results"><svg class="ic"><use href="#play"/></svg>Factor generation</a>
     <a class="pill" href="#inference"><svg class="ic"><use href="#image"/></svg>Reconstruction</a>
   </nav>
@@ -328,7 +324,10 @@
      <button type="button" data-prompt="city" aria-pressed="true" aria-controls="reconstruction-prompt formula">City</button>
      <button type="button" data-prompt="industry" aria-pressed="false" aria-controls="reconstruction-prompt formula">Industrial area</button>
     </div>
-    <div class="sample-switch" role="group" aria-label="Compare random seeds for the same prompt"></div>
+    <div class="diversity-control">
+     <span id="diversity-label">Generation diversity</span>
+     <div class="sample-switch" role="group" aria-labelledby="diversity-label"></div>
+    </div>
    </div>
    <div class="reconstruction-prompt" id="reconstruction-prompt" aria-live="polite">
     <span>Text prompt</span>

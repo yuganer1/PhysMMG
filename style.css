@@ -17,7 +17,6 @@ svg.ic{width:1.22em;height:1.22em;fill:none;stroke:currentColor;stroke-width:1.8
 .skip:focus-visible{z-index:20;top:4px;left:4px;height:auto;width:auto;padding:8px;background:#fff}
 .hero{text-align:center;position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(180deg,#f4f9ff 0%,#fff 87%)}
 #atmosphere{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.dut-emblem{position:absolute;top:clamp(28px,2.8vw,48px);left:clamp(16px,2.6vw,54px);width:clamp(164px,23.5vw,276px);height:auto;filter:url(#dut-blue)}
 .hero-inner{margin:auto;padding:clamp(26px,2.6vw,46px) 24px 36px;max-width:1230px}
 .brand,.foot-brand{display:flex;align-items:center;justify-content:center;font-family:var(--display);color:#0d2045;font-weight:800}
 .brand{font-size:clamp(3.1rem,5.2vw,4.7rem);line-height:1.1;letter-spacing:-.061em;gap:.19em}
@@ -160,10 +159,6 @@ body:has(dialog[open]),body:has(.expanded){overflow:hidden}
  
  .photo{border-radius:8px}
  footer .column{flex-direction:column;gap:18px}footer nav{gap:18px;flex-wrap:wrap;justify-content:center}
-}
-@media(max-width:739px){
- .dut-emblem{position:static;width:clamp(170px,43vw,208px);margin:16px 0 0 16px}
- .hero-inner{padding-top:12px}
 }
 @media(max-width:540px){
  #atmosphere{opacity:.48}

@@ -3,8 +3,8 @@
 #reconstruction-options{margin:20px 0 18px;display:grid;gap:16px}
 .reconstruction-choice{display:flex;align-items:center;justify-content:space-between;gap:18px}
 .reconstruction-prompt{color:#2f4464;display:flex;align-items:baseline;gap:14px}
-.reconstruction-prompt span{white-space:nowrap}
-.reconstruction-prompt span{font-size:.85rem;font-weight:680;color:#4c6081}
+.diversity-control{display:flex;align-items:center;gap:14px}
+#diversity-label,.reconstruction-prompt span{white-space:nowrap;font-size:.85rem;font-weight:680;color:#4c6081}
 .reconstruction-prompt p{font-size:clamp(1rem,1.65vw,1.21rem);font-style:italic;letter-spacing:-.015em;line-height:1.45;text-wrap:pretty}
 .prompt-switch,.sample-switch{display:flex;gap:3px;padding:5px;background:#e5ecf9;border-radius:13px}
 .reconstruction-choice button{font-weight:630;font-size:.94rem;letter-spacing:-.01em;min-height:41px;color:#405474;border-radius:9px;white-space:nowrap;padding:9px clamp(13px,1.5vw,22px);transition:background .16s,color .16s}
@@ -12,8 +12,9 @@
 .sample-switch button[aria-pressed=true]{background:#285ee1;color:#fff;box-shadow:0 2px 7px #184dbc35}
 .prompt-switch button[aria-pressed=true]{background:#fff;color:#2155ce;box-shadow:0 2px 7px #2334571c}
 .prompt-switch button{min-width:95px}
-#reconstruction[data-set=res] .sample-switch{width:100%}
-#reconstruction[data-set=res] .sample-switch button{flex:1}
+#reconstruction[data-set=res] .diversity-control{width:100%}
+#reconstruction[data-set=res] .sample-switch{flex:1}
+#reconstruction[data-set=res] .sample-switch button{flex:1;font-variant-numeric:tabular-nums}
 #reconstruction[data-set=res] .reconstruction-prompt{grid-row:1}
 #reconstruction[data-set=res] :is(.sensor-headings,#formula){grid-template-columns:repeat(2,minmax(0,1fr));max-width:calc(800px + var(--sensor-gap));margin-inline:auto}
 .formula-error{font-size:.95rem;text-align:center;color:#923c2c}
@@ -59,12 +60,17 @@
  .factor-labels :is(.times,.attribute-name){animation:caption-in .2s ease-out .09s both}
  @keyframes caption-in{from{opacity:0;transform:translateY(2px)}to{opacity:1;transform:translateY(0)}}
 }
+@media(max-width:900px){
+ .reconstruction-choice button{padding-inline:10px}
+ .prompt-switch button{min-width:76px}
+}
 @media(max-width:760px){
  #reconstruction-options{margin:15px 0;gap:12px}
  .reconstruction-choice{align-items:stretch;flex-direction:column;gap:9px}
  .reconstruction-choice button{flex:1;padding-inline:4px;font-size:.9rem}
  .reconstruction-prompt{display:block}
- #reconstruction[data-set=res] .sample-switch button{font-size:clamp(.74rem,3.25vw,.94rem);padding-inline:0}
+ .diversity-control{flex-direction:column;align-items:stretch;gap:5px}
+ #reconstruction[data-set=res] .sample-switch button{font-size:clamp(.72rem,2.65vw,.9rem);padding-inline:0;white-space:normal}
  .fusion-stages{font-size:.86rem}
  .fusion-stages i{display:none}
  .sensor-headings h3{gap:6px;font-size:.84rem}
@@ -72,6 +78,7 @@
  .factor-labels{font-size:.96rem;margin-top:10px}
 }
 @media(max-width:580px){
+ .sample-switch button{font-size:clamp(.78rem,3.5vw,.9rem)}
  #inference .column{width:var(--page)}
  #reconstruction{--sensor-gap:7px}
  .formula-header{padding-bottom:8px}
@@ -86,4 +93,7 @@
  .sensor-headings h3 span{display:none}
  .sensor-headings h3:before{width:7px;height:7px}
  .factor-labels{margin:5px auto 0;font-size:clamp(.72rem,3.7vw,.94rem)}
+}
+@media(max-width:370px){
+ #reconstruction[data-set=res] .sample-switch button{font-size:3.75vw}
 }

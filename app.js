@@ -42,8 +42,7 @@ function background(){
  }
 }
 new ResizeObserver(background).observe(sky);
-// Keep each pair of display maps registered, then reveal the corresponding
-// model output. A, B and C are display names, not numerical seed values.
+// Keep each pair of display maps registered, then reveal the corresponding model output.
 const sensors=[
  {key:'opt',title:'Optical',content:['rss','RSS','RGB-shared shading'],attribute:['rra','RRA','RGB reflectance appearance']},
  {key:'nir',title:'Near-infrared',content:['nss','NSS','NIR spatial shading'],attribute:['bir','BIR','Band-integrated reflectance']},
@@ -54,18 +53,18 @@ const fusion=$('#reconstruction'),formula=$('#formula'),stages=$$('.fusion-stage
 const scenes={
  city:{
   text:'A satellite image of a city with a lot of buildings.',
-  sensors,count:3,option:'Seed',
+  sensors,count:3,
   source:(n,id)=>n===1?'assets/city-factors-'+id+'.jpg':'#blocks-'+n+'-'+id
  },
  industry:{
   text:'A satellite image shows a large industrial area.',
-  // B and C are different runs with the same noise seed.
-  sensors,count:3,option:'Sample',
+  // The second and third results come from different runs with the same noise seed.
+  sensors,count:3,
   source:(n,id)=>'assets/industrial/whu-'+'abc'[n-1]+'-'+id+'.png'
  },
  warehouse:{
   text:'A satellite image shows a dense industrial area with numerous large warehouses featuring blue and white roofs, surrounded by patches of green land and adjacent to a residential neighborhood.',
-  sensors:sensors.filter(s=>s.key!=='nir'),count:5,option:'Seed',
+  sensors:sensors.filter(s=>s.key!=='nir'),count:5,
   // The fifth seed is also the first row of the MultiResSAR400 sampling replay.
   source:(n,id)=>(n===5?'assets/industrial/res-a-':'assets/warehouse/999_'+n+'-')+id+'.png'
  }
@@ -74,14 +73,14 @@ const datasetButtons=$$('[data-recon-dataset]'),promptButtons=$$('#reconstructio
 const switcher=$('#reconstruction .sample-switch'),message=$('.formula-error');
 const selected={city:1,industry:1,warehouse:1};
 let whuPrompt='city',activeScene,selection=0;
-const sampleName=(scene,n)=>scene.option+' '+'ABCDE'[n-1];
+const sampleName=n=>'Diversity '+n;
 for(const {key,title} of sensors){
  const heading=mk('h3',key);
  heading.innerHTML='<strong>'+key.toUpperCase()+'</strong><span>'+title+'</span>';
  $('.sensor-headings').append(heading);
 }
 function makeReconstruction(scene,example,{key,title,content,attribute}){
- const sample=sampleName(scene,example);
+ const sample=sampleName(example);
  const label=key.toUpperCase(),name='PhysMMG · '+sample+' · '+label+' · ';
  const source=id=>scene.source(example,id);
  const setZoom=(button,id,description)=>{
@@ -188,11 +187,10 @@ function chooseScene(key){
  $('.prompt-switch').hidden=res;
  for(const button of promptButtons)button.setAttribute('aria-pressed',String(button.dataset.prompt===key));
  $('.reconstruction-prompt p').textContent='“'+scene.text+'”';
- switcher.setAttribute('aria-label',scene.option==='Seed'?'Compare random seeds for the same prompt':'Compare samples for the same prompt');
  switcher.replaceChildren();
  for(let n=1;n<=scene.count;n++){
   const button=mk('button');button.type='button';button.dataset.sample=n;
-  button.textContent=sampleName(scene,n);button.setAttribute('aria-controls','formula');
+  button.textContent=sampleName(n);button.setAttribute('aria-controls','formula');
   button.addEventListener('click',()=>chooseSample(n));
   switcher.append(button);
  }
@@ -206,8 +204,9 @@ for(const button of datasetButtons)button.addEventListener('click',()=>chooseSce
 for(const button of promptButtons)button.addEventListener('click',()=>chooseScene(button.dataset.prompt));
 chooseScene(whuPrompt);
 smallMotion.addEventListener('change',()=>{elapsed=0;paintFormula();syncFormula()});
-new IntersectionObserver(([e])=>{
- inView=e.isIntersecting;syncFormula();
+new IntersectionObserver(entries=>{
+ // A layout change can move the grid out of view and back in one batch.
+ inView=entries[entries.length-1].isIntersecting;syncFormula();
 }).observe(formula);
 new MutationObserver(syncFormula).observe(box,{attributes:true,attributeFilter:['open']});
 document.addEventListener('visibilitychange',syncFormula);

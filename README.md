@@ -1,4 +1,4 @@
-# Physical-Consistency Flow Learning for Multi-modal Remote Sensing Image Generation
+# Physical-Consistency Flow Embedding for Multi-modal Remote Sensing Image Generation
 
 [PhysMMG project page](https://yuganer1.github.io/PhysMMG/)
 
