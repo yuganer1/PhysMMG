@@ -3,7 +3,7 @@
 .dataset-switch button{border-radius:12px;display:flex;align-items:center;justify-content:center;gap:15px;color:#425778;font-family:var(--display);font-weight:740;font-size:clamp(1.15rem,1.7vw,1.42rem);letter-spacing:-.025em;min-height:69px;transition:background-color .2s}
 .dataset-switch button:hover{background:#dae6fb;color:#183974}
 .dataset-switch button[aria-pressed=true]{color:white;background:#245be2;box-shadow:0 5px 14px -6px #2554bd80,inset 0 1px #ffffff3d}
-.trace-meter{padding:15px 0 16px;background:#fff;position:sticky;top:0;z-index:2}
+.trace-meter{padding:15px 0 16px;background:#fafcff;position:sticky;top:0;z-index:2}
 .trace-track{height:5px;border-radius:5px;background:#dce5f3;overflow:hidden}
 .trace-track::before{content:'';display:block;height:100%;background:#3669ec;border-radius:inherit;transform:scaleX(var(--pos,0));transform-origin:left}
 #recording:has(.returning) .trace-track::before{transform-origin:right}

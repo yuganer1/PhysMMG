@@ -10,38 +10,6 @@ $('.pill.paper').addEventListener('click', () => paperStatus.showModal());
 paperStatus.addEventListener('click', event => {
  if (event.target === paperStatus) paperStatus.close();
 });
-const sky=$('#atmosphere');
-function background(){
- const w=sky.clientWidth,h=sky.clientHeight,d=Math.min(2,window.devicePixelRatio||1);
- sky.width=w*d;sky.height=h*d;
- const c=sky.getContext('2d');c.scale(d,d);
- let n=27581;
- const rand=()=>((n=n*16807%2147483647)/2147483647);
- const span=Math.min(660,w*.41);
- for(let side=0;side<2;side++){
-  c.save();if(side){c.translate(w,0);c.scale(-1,1)}
-  const veil=c.createLinearGradient(0,0,span,0);
-  veil.addColorStop(0,'rgba(47,113,225,.16)');veil.addColorStop(.55,'rgba(67,163,231,.10)');veil.addColorStop(1,'rgba(45,155,203,0)');
-  const f=(t,r,b)=> h*((side?.36:.43)+.17*Math.sin(5.1*t+(side?1.1:2.8)+b*1.06+r*.8)+.075*Math.cos(10*t+b*2+r*.75)+r*(.29-.11*t)+(side?-.10:.06)+b*.075);
-  for(let b=0;b<2;b++){
-   for(let j=0;j<36;j++){
-    const r=j/35-.5;c.beginPath();
-    for(let i=0;i<=160;i++){
-     const t=i/160;c.lineTo(t*span,f(t,r,b));
-    }
-    c.strokeStyle=veil;c.lineWidth=.55+(j%6===0?.65:0);c.globalAlpha=b?.7:.9;c.stroke();
-   }
-   for(let i=0;i<860;i++){
-    const t=Math.pow(rand(),1.5),r=rand()-.5;
-    const y=f(t,r,b)+(rand()-.5)*(20+rand()*100);
-    c.fillStyle=side?'#4587ef':'#46a8cf';c.globalAlpha=(1-t)*rand()*.45;
-    c.beginPath();c.arc(t*span,y,.3+rand()**4*1.6,0,Math.PI*2);c.fill();
-   }
-  }
-  c.restore();
- }
-}
-new ResizeObserver(background).observe(sky);
 // Keep each pair of display maps registered, then reveal the corresponding model output.
 const sensors=[
  {key:'opt',title:'Optical',content:['rss','RSS','RGB-shared shading'],attribute:['rra','RRA','RGB reflectance appearance']},
@@ -73,7 +41,7 @@ const datasetButtons=$$('[data-recon-dataset]'),promptButtons=$$('#reconstructio
 const switcher=$('#reconstruction .sample-switch'),message=$('.formula-error');
 const selected={city:1,industry:1,warehouse:1};
 let whuPrompt='city',activeScene,selection=0;
-const sampleName=n=>'Diversity '+n;
+const sampleName=n=>'Sample '+n;
 for(const {key,title} of sensors){
  const heading=mk('h3',key);
  heading.innerHTML='<strong>'+key.toUpperCase()+'</strong><span>'+title+'</span>';

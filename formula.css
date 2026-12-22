@@ -95,5 +95,5 @@
  .factor-labels{margin:5px auto 0;font-size:clamp(.72rem,3.7vw,.94rem)}
 }
 @media(max-width:370px){
- #reconstruction[data-set=res] .sample-switch button{font-size:3.75vw}
+ #reconstruction[data-set=res] .sample-switch button{font-size:3.75vw;padding-inline:5px}
 }
