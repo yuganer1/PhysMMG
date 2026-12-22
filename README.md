@@ -15,7 +15,7 @@ Remote sensing image generation has progressed from producing images in a single
 
 ## PhysMMG framework
 
-[![Figure 5. Physical factor supervision and multimodal flow learning (a), physical factor inference and reconstruction (b).](https://raw.githubusercontent.com/yuganer1/PhysMMG/gh-pages/assets/paper/fig5-physmmg-framework.png)](https://yuganer1.github.io/PhysMMG/assets/paper/fig5-physmmg-framework.png)
+[![Figure 5. Physical factor supervision and multimodal flow learning (a), physical factor inference and reconstruction (b).](https://raw.githubusercontent.com/yuganer1/PhysMMG/gh-pages/assets/paper/fig5-physmmg-framework.png?v=2d10ba56b547)](https://yuganer1.github.io/PhysMMG/assets/paper/fig5-physmmg-framework.png?v=2d10ba56b547)
 
 **Fig. 5.** Illustration of multimodal flow learning with physical factor supervision, inference, and physical reconstruction.
 
