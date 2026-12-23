@@ -18,29 +18,37 @@ const sensors=[
 ];
 const fusion=$('#reconstruction'),formula=$('#formula'),stages=$$('.fusion-stages span'),box=$('#lightbox');
 // Group by prompt, since a row in the sampling replay can use a different text.
+const whu={dataset:'whu',sensors,count:3};
+const multiRes={dataset:'res',sensors:sensors.filter(s=>s.key!=='nir'),count:5};
 const scenes={
  city:{
+  ...whu,
   text:'A satellite image of a city with a lot of buildings.',
-  sensors,count:3,
   source:(n,id)=>n===1?'assets/city-factors-'+id+'.jpg':'#blocks-'+n+'-'+id
  },
  industry:{
+  ...whu,
   text:'A satellite image shows a large industrial area.',
   // The second and third results come from different runs with the same noise seed.
-  sensors,count:3,
   source:(n,id)=>'assets/industrial/whu-'+'abc'[n-1]+'-'+id+'.png'
  },
  warehouse:{
+  ...multiRes,
   text:'A satellite image shows a dense industrial area with numerous large warehouses featuring blue and white roofs, surrounded by patches of green land and adjacent to a residential neighborhood.',
-  sensors:sensors.filter(s=>s.key!=='nir'),count:5,
   // The fifth seed is also the first row of the MultiResSAR400 sampling replay.
   source:(n,id)=>(n===5?'assets/industrial/res-a-':'assets/warehouse/999_'+n+'-')+id+'.png'
+ },
+ urban:{
+  ...multiRes,
+  text:'a satellite image shows a planned urban area with a central circular building surrounded by green spaces, lakes, and intersecting roads.',
+  source:(n,id)=>'assets/urban/899_'+n+'-'+id+'.png'
  }
 };
 const datasetButtons=$$('[data-recon-dataset]'),promptButtons=$$('#reconstruction [data-prompt]');
 const switcher=$('#reconstruction .sample-switch'),message=$('.formula-error');
-const selected={city:1,industry:1,warehouse:1};
-let whuPrompt='city',activeScene,selection=0;
+const lastPrompt={whu:'city',res:'warehouse'};
+const selected={};
+let activeScene,selection=0;
 const sampleName=n=>'Sample '+n;
 for(const {key,title} of sensors){
  const heading=mk('h3',key);
@@ -148,12 +156,14 @@ async function chooseSample(n){
  syncFormula();
 }
 function chooseScene(key){
- const scene=scenes[key],res=key==='warehouse',dataset=res?'res':'whu';
- if(!res)whuPrompt=key;
+ const scene=scenes[key],dataset=scene.dataset;
+ lastPrompt[dataset]=key;
  activeScene=key;fusion.dataset.set=dataset;
  for(const button of datasetButtons)button.setAttribute('aria-pressed',String(button.dataset.reconDataset===dataset));
- $('.prompt-switch').hidden=res;
- for(const button of promptButtons)button.setAttribute('aria-pressed',String(button.dataset.prompt===key));
+ for(const button of promptButtons){
+  button.hidden=scenes[button.dataset.prompt].dataset!==dataset;
+  button.setAttribute('aria-pressed',String(button.dataset.prompt===key));
+ }
  $('.reconstruction-prompt p').textContent='“'+scene.text+'”';
  switcher.replaceChildren();
  for(let n=1;n<=scene.count;n++){
@@ -162,15 +172,15 @@ function chooseScene(key){
   button.addEventListener('click',()=>chooseSample(n));
   switcher.append(button);
  }
- $('.sensor-headings .nir').hidden=res;
+ $('.sensor-headings .nir').hidden=dataset==='res';
  formula.setAttribute('aria-label',scene.sensors.map(s=>s.title).join(', ')+' reconstructions');
  prepare(scene);
  formula.replaceChildren(...scene.groups.flatMap(g=>g.figures));
- chooseSample(selected[key]);
+ chooseSample(selected[key]??1);
 }
-for(const button of datasetButtons)button.addEventListener('click',()=>chooseScene(button.dataset.reconDataset==='whu'?whuPrompt:'warehouse'));
+for(const button of datasetButtons)button.addEventListener('click',()=>chooseScene(lastPrompt[button.dataset.reconDataset]));
 for(const button of promptButtons)button.addEventListener('click',()=>chooseScene(button.dataset.prompt));
-chooseScene(whuPrompt);
+chooseScene(lastPrompt.whu);
 smallMotion.addEventListener('change',()=>{elapsed=0;paintFormula();syncFormula()});
 new IntersectionObserver(entries=>{
  // A layout change can move the grid out of view and back in one batch.
