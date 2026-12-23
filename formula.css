@@ -9,8 +9,7 @@
 .prompt-switch,.sample-switch{display:flex;gap:3px;padding:5px;background:#e5ecf9;border-radius:13px}
 .reconstruction-choice button{font-weight:630;font-size:.94rem;letter-spacing:-.01em;min-height:41px;color:#405474;border-radius:9px;white-space:nowrap;padding:9px clamp(13px,1.5vw,22px);transition:background .16s,color .16s}
 .reconstruction-choice button:hover{background:#d1dff7}
-.sample-switch button[aria-pressed=true]{background:#285ee1;color:#fff;box-shadow:0 2px 7px #184dbc35}
-.prompt-switch button[aria-pressed=true]{background:#fff;color:#2155ce;box-shadow:0 2px 7px #2334571c}
+.reconstruction-choice button[aria-pressed=true]{background:#285ee1;color:#fff;box-shadow:0 2px 7px #184dbc35}
 .prompt-switch button{min-width:95px}
 #reconstruction[data-set=res] .diversity-control{flex:1}
 #reconstruction[data-set=res] .sample-switch{flex:1}
