@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="500" height="100" viewBox="0 0 500 100">
+ <defs>
+  <clipPath id="disc"><circle cx="50" cy="50" r="49"/></clipPath>
+  <radialGradient id="shade" cx=".29" cy=".23" r=".79">
+   <stop stop-color="#fff" stop-opacity=".3"/>
+   <stop offset=".46" stop-color="#fff" stop-opacity="0"/>
+   <stop offset=".72" stop-color="#121831" stop-opacity=".1"/>
+   <stop offset=".93" stop-color="#121831" stop-opacity=".57"/>
+   <stop offset="1" stop-color="#16213e" stop-opacity=".82"/>
+  </radialGradient>
+  <radialGradient id="ocean" cx=".3" cy=".28" r=".72">
+   <stop stop-color="#55deff"/><stop offset=".55" stop-color="#1688ec"/><stop offset="1" stop-color="#122c9f"/>
+  </radialGradient>
+  <linearGradient id="land" x2=".38" y2="1">
+   <stop stop-color="#6ed3a1"/><stop offset=".32" stop-color="#dce583"/>
+   <stop offset=".65" stop-color="#4cc575"/><stop offset="1" stop-color="#9bdf84"/>
+  </linearGradient>
+  <linearGradient id="rock" x2=".7" y2=".8">
+   <stop stop-color="#ccd4dd"/><stop offset=".5" stop-color="#887f79"/><stop offset="1" stop-color="#5e524e"/>
+  </linearGradient>
+  <linearGradient id="cloud" x2=".44" y2=".9">
+   <stop stop-color="#fff3bd"/><stop offset=".45" stop-color="#ffc15f"/><stop offset="1" stop-color="#cb651e"/>
+  </linearGradient>
+  <g id="relief">
+   <circle cx="50" cy="50" r="49" fill="url(#shade)"/>
+   <circle cx="50" cy="50" r="48" fill="none" stroke="#fff" stroke-opacity=".24" stroke-width="2"/>
+  </g>
+  <g id="crater">
+   <circle r="10" fill="#fff" opacity=".5"/>
+   <circle cx="-.8" cy="-1.4" r="9.2" fill="#172038" opacity=".52"/>
+   <circle cx="1" cy=".7" r="7" fill="#f6f9ff" opacity=".2"/>
+  </g>
+ </defs>
+ <g id="earth" clip-path="url(#disc)">
+  <path fill="url(#ocean)" d="M0 0H100V100H0z"/>
+  <g fill="url(#land)" stroke="#8deed5" stroke-width="1">
+   <path d="M21 42l10-8 12 1 7 4 12-1 8 14 10-2-9 11-5 4-1 10-11 12-6-2-1-13-6-6 1-8-7-3-9 2-8-8z"/>
+   <path d="M26 28l10-4-1-6 7-3 3-8 18-7 27 6 14 18-5 15-10-1-5 12-4-5-6-10-8 2-8-6-9 1-4-5-5 1-2 4-9 1zM9 4l16-6 9 9-15 10-3 10-9-3zM-1 63l13 4 5 8-7 8-1 16H0z"/>
+  </g>
+  <path fill="#fff" opacity=".87" d="M5 22Q34-5 65 11L41 10 32 15 18 16zM-3 39Q10 29 29 32L19 36 23 38Q9 35-3 48zM30 49Q47 47 63 40L55 46 39 50zM67 22Q93 21 100 41L88 33 89 30zM58 77Q79 65 95 65L80 70 82 72zM8 81Q37 92 57 90L49 94 68 96 28 100z"/>
+  <use xlink:href="#relief"/>
+  <circle cx="50" cy="50" r="47.5" fill="none" stroke="#83efff" opacity=".56" stroke-width="3"/>
+ </g>
+ <g id="moon" transform="translate(100)" clip-path="url(#disc)">
+  <path fill="#c7d1e1" d="M0 0H100V100H0z"/>
+  <path fill="#8492ab" d="M1 40L12 22 27 19 38 24 35 33 40 42 27 47 26 58 13 62 8 52zM47 34l9-8 9 4 4 11 12 2 3 12-11 6-8-7-7 5-6-9 3-7-9-3z"/>
+  <use xlink:href="#crater" transform="translate(35 64) scale(1.08)"/>
+  <use xlink:href="#crater" transform="translate(69 19) scale(.69 .53)"/>
+  <use xlink:href="#crater" transform="translate(24 27) scale(.62)"/>
+  <use xlink:href="#crater" transform="translate(77 72) scale(.72)"/>
+  <use xlink:href="#crater" transform="translate(52 80) scale(.38)"/>
+  <use xlink:href="#crater" transform="translate(43 15) scale(.4)"/>
+  <use xlink:href="#relief"/>
+ </g>
+ <g id="mars" transform="translate(200)" clip-path="url(#disc)">
+  <path fill="#ed653b" d="M0 0H100V100H0z"/>
+  <path fill="#ffae64" d="M-4 20L46 3 85 7 78 18 57 16 53 24 34 21 30 29 14 36 2 31zM4 55Q20 50 43 66L34 67 44 78 7 72zM69 32L99 25 104 50 91 37z"/>
+  <path fill="#983125" d="M-6 47L18 38 33 42 39 36 53 39 48 45 35 47 24 44 16 50zM53 60L64 52 72 38 83 57 103 52 91 74 71 66 61 72 48 67 33 57zM21 87L37 74 48 84 79 81 74 103H15z"/>
+  <path fill="#ffd8a5" d="M12 14Q45-11 85 9L59 8 43 13 46 9zM24 95l39-5 14 9-40 4z"/>
+  <path d="M8 44L30 51 46 50 56 54" stroke="#ffb270" stroke-width="3" fill="none"/>
+  <use xlink:href="#crater" transform="translate(24 30) scale(.6)" opacity=".57"/>
+  <use xlink:href="#crater" transform="translate(54 27) scale(.35)" opacity=".53"/>
+  <use xlink:href="#relief"/>
+ </g>
+ <g id="mercury" transform="translate(300)" clip-path="url(#disc)">
+  <path fill="url(#rock)" d="M0 0H100V100H0z"/>
+  <path fill="#584d4e" opacity=".63" d="M1 24L19 31 25 49 46 52 53 65 36 70 27 64 14 80 1 58zM39 0L50 14 61 13 63 22 92 36 99 9z"/>
+  <path fill="#ffead0" opacity=".57" d="M6 69L54 38 24 38 55 34 32 2 61 32 76 4 67 34 97 28 70 39 92 61 65 43 72 82 60 45 42 79 53 44z"/>
+  <use xlink:href="#crater" transform="translate(61 38) scale(.86)"/>
+  <use xlink:href="#crater" transform="translate(33 22) scale(.86 .72)"/>
+  <use xlink:href="#crater" transform="translate(19 51) scale(.48)"/>
+  <use xlink:href="#crater" transform="translate(47 71) scale(1.1 .91)"/>
+  <use xlink:href="#crater" transform="translate(78 59) scale(.67)"/>
+  <use xlink:href="#crater" transform="translate(33 43) scale(.33)"/>
+  <use xlink:href="#relief"/>
+ </g>
+ <g id="venus" transform="translate(400)" clip-path="url(#disc)">
+  <path fill="url(#cloud)" d="M0 0H100V100H0z"/>
+  <g transform="rotate(-28 50 50)">
+   <path fill="#d67927" d="M-7 16Q17 32 58 20T108 27Q88 22 65 31T12 32zM-2 46Q20 66 57 48T110 50Q95 44 70 55T22 62zM8 71Q33 85 56 75T99 72Q78 77 64 86T8 71"/>
+   <path fill="#ffefb0" d="M-8 37Q10 49 41 41T75 33Q47 44 42 47T-8 37M0 55Q24 73 50 66T102 57Q78 60 59 68T0 55M3 16Q34 24 72 8Q44 31 3 16"/>
+   <path d="M0 32Q31 46 62 32T100 31M20 72Q43 80 68 69T97 64" fill="none" stroke="#fff5dc" stroke-width="2.5"/>
+  </g>
+  <use xlink:href="#relief"/>
+ </g>
+</svg>
