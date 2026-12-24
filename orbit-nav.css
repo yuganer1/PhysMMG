@@ -1,0 +1,68 @@
+/* Keep the heading and the sampling progress bar below the pinned navigation. */
+:root{--orbit-height:76px}
+html{scroll-padding-top:calc(var(--orbit-height) + 16px)}
+.hero-inner{padding-bottom:16px}
+#results .trace-meter{top:var(--orbit-height)}
+.orbit-nav{
+ position:sticky;top:0;z-index:9;height:var(--orbit-height);margin-bottom:22px;
+ transition:background-color .2s,box-shadow .2s;
+}
+.orbit-nav.pinned{
+ background:rgba(250,252,255,.95);backdrop-filter:blur(16px);
+ box-shadow:0 1px 0 #b3c8e666,0 6px 20px -12px #143f812e;
+}
+.orbit-track{
+ --orbit-step:0;--rail:44px;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+ width:min(1050px,calc(100% - 24px));height:100%;margin:auto;color:var(--blue);
+}
+.orbit-track a{
+ position:relative;display:flex;justify-content:center;align-items:flex-start;
+ padding-top:calc(var(--rail) + 4px);border-radius:12px;outline-offset:-2px;
+ color:#50617d;font:570 clamp(.82rem,1.2vw,.96rem)/1.25 Inter,Arial,sans-serif;
+ letter-spacing:-.016em;white-space:nowrap;transition:color .18s;
+}
+.orbit-track a span+span{display:none}
+.orbit-track a:is(:hover,:focus-visible,[aria-current]){color:var(--blue)}
+.orbit-track a[aria-current]{font-weight:735}
+.orbit-track a::before{
+ content:"";position:absolute;top:calc(var(--rail)/2);left:50%;
+ width:7px;height:7px;border:2px solid #86a7d8;border-radius:50%;background:#fafcff;
+ box-shadow:0 0 0 3px #fafcff;transform:translate(-50%,-50%);
+ transition:background-color .2s,border-color .2s,box-shadow .2s;
+}
+.orbit-track a:is(:first-of-type,:last-of-type)::before{top:calc(var(--rail)*30/44)}
+.orbit-track a:is(:nth-of-type(2),:nth-of-type(4))::before{top:calc(var(--rail)*24/44)}
+.orbit-track a.passed::before{border-color:#4c80ee;background:#4c80ee}
+.orbit-track a:is(:hover,:focus-visible)::before{border-color:var(--blue);box-shadow:0 0 0 5px #3774ed20}
+.orbit-track a[aria-current]::before{opacity:0}
+
+/* Both the path and the spacecraft use the same shallow parabolic arc. */
+@property --orbit-step{syntax:"<number>";inherits:true;initial-value:0}
+.orbit-path{
+ --step-x:calc(10% + var(--orbit-step)*20%);
+ --distance:calc(var(--orbit-step) - 2);
+ position:absolute;inset:0 0 auto;height:var(--rail);pointer-events:none;
+}
+.orbit-path svg{display:block;width:100%;height:100%;overflow:visible}
+.orbit-progress{clip-path:inset(0 calc(100% - var(--step-x)) 0 0)}
+.nav-satellite{
+ position:absolute;z-index:1;left:var(--step-x);
+ top:calc((22 + 2*var(--distance)*var(--distance))*100% / 44);
+ width:56px;height:auto;transform:translate(-50%,-50%);
+ filter:drop-shadow(0 3px 4px #1356ad40);
+}
+@media(prefers-reduced-motion:no-preference){
+ .orbit-track.ready{transition:--orbit-step .6s cubic-bezier(.25,.7,.25,1)}
+}
+@media(max-width:800px){
+ :root{--orbit-height:63px}
+ .orbit-track{--rail:36px;width:calc(100% - 8px)}
+ .orbit-track a{font-size:clamp(.68rem,3.1vw,.88rem)}
+ .orbit-track a span:first-child{display:none}
+ .orbit-track a span+span{display:inline}
+ .nav-satellite{width:44px}
+ .orbit-nav{margin-bottom:15px}
+}
+@media print{
+ .orbit-nav{display:none}
+}
