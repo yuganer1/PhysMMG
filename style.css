@@ -15,55 +15,6 @@ body{font:400 16px/1.6 Inter,Arial,sans-serif;color:var(--ink);margin:0;backgrou
  }
  body::after{left:auto;right:0;transform:rotate(180deg);background-position:left 30%}
 }
-/* A quiet field of stars between the diagrams. Keep the bright cores in
-   open space and let the outer arms extend into the side charts. */
-@media screen and (forced-colors:none){
- main{
-  overflow-x:clip;
-  background:
-   radial-gradient(circle at 23% 9%,#7aabec55 1px,transparent 1.6px) 0 0/289px 227px,
-   radial-gradient(circle at 64% 73%,#948ce039 1.3px,transparent 1.9px) 0 0/407px 359px,
-   radial-gradient(circle at 82% 37%,#75acea42 .8px,transparent 1.4px) 0 0/217px 183px;
- }
- :is(#trajectories,#comparison,#pipeline,#results,#inference){position:relative}
- :is(#trajectories,#comparison,#pipeline,#results,#inference)::before{
-  content:"";position:absolute;z-index:-1;pointer-events:none;
-  background:url(assets/galaxy.webp) center/100% 100% no-repeat;
-  aspect-ratio:2;
-  mask-image:radial-gradient(ellipse closest-side,#000 50%,transparent),var(--fade,linear-gradient(#000,#000));
-  mask-composite:intersect;
-  transform:translate(-50%,-50%) scale(var(--facing,1),var(--flatten,1));
- }
- #trajectories::before{
-  width:min(61vw,900px);left:calc(50% + min(35vw,460px));top:20px;opacity:.62;
-  --fade:linear-gradient(90deg,transparent,#0003 30%,#000 48%);
- }
- #comparison::before{
-  width:min(69vw,940px);left:40%;top:1%;opacity:.46;--flatten:.78;--facing:-1;
-  --fade:linear-gradient(90deg,transparent 8%,#000 42%,#000 64%,transparent 81%);
- }
- #pipeline::before{
-  width:min(76vw,1080px);left:calc(50% + min(25vw,335px));top:11%;opacity:.68;
-  --fade:linear-gradient(0deg,transparent 32%,#000 54%,#000 65%,transparent 87%);
- }
- #results::before{
-  width:min(92vw,1220px);left:calc(50% - min(42vw,562px));top:-28px;opacity:.56;
-  --flatten:.85;--facing:-1;
-  --fade:linear-gradient(0deg,transparent 26%,#000 53%);
- }
- #inference::before{
-  width:min(79vw,1220px);left:calc(50% + min(39vw,530px));top:12%;opacity:.6;
-  --fade:linear-gradient(90deg,transparent 12%,#000 54%);
- }
- @media(max-width:800px){
-  #trajectories::before,#pipeline::before,#results::before,#inference::before{
-   width:106vw;left:84%;top:0;opacity:.48;
-  }
-  #comparison::before{width:115vw;left:62%;top:-14px;opacity:.34}
-  #results::before{left:13%;top:-18px}
-  #inference::before{top:24px}
- }
-}
 button,input{font:inherit}
 button,a{color:inherit;-webkit-tap-highlight-color:transparent}
 button{cursor:pointer;border:0;background:none;padding:0;line-height:1.3;touch-action:manipulation}
