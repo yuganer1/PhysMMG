@@ -1,5 +1,9 @@
 # Physical-Consistency Flow Embedding for Multi-modal Remote Sensing Image Generation
 
+Yiheng Sun<sup>1</sup>, Wenda Zhao<sup>1</sup>, Haojun Tang<sup>1</sup>, Yu Zhang<sup>1</sup>, Haipeng Wang<sup>2</sup>, Qiuhua Lin<sup>1</sup>, Huchuan Lu<sup>1</sup>
+
+<sup>1</sup> Dalian University of Technology &nbsp; · &nbsp; <sup>2</sup> Research Unit 92728 of PLA
+
 [PhysMMG project page](https://yuganer1.github.io/PhysMMG/)
 
 <details>
