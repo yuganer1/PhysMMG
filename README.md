@@ -19,7 +19,7 @@ Remote sensing image generation has progressed from producing images in a single
 
 ## PhysMMG framework
 
-[![Figure 5. Physical-Consistency Flow Embedding and the inference pipeline that reconstructs OPT, NIR and SAR images from physical factors.](https://raw.githubusercontent.com/yuganer1/PhysMMG/8cd80acb4cc1a3b7f6654145b8c0e5f272f7d6e8/assets/paper/fig5-physmmg-framework.png)](https://yuganer1.github.io/PhysMMG/assets/paper/fig5-physmmg-framework.png?v=451347270587)
+[![Figure 5. Physical-Consistency Flow Embedding and the inference pipeline that reconstructs OPT, NIR and SAR images from physical factors.](https://raw.githubusercontent.com/yuganer1/PhysMMG/1aa6d09b5703e0721750427db36eea929787f302/assets/paper/fig5-physmmg-framework.png)](https://yuganer1.github.io/PhysMMG/assets/paper/fig5-physmmg-framework.png?v=00c13880ce11)
 
 **Fig. 5.** (a) Physical-Consistency Flow Embedding. (b) Physical factor inference and reconstruction.
 
